@@ -1,0 +1,596 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   FinLens design tokens
+
+   Every colour in the app resolves through a semantic token defined here.
+   Components must never hardcode a palette value (`text-white`, `bg-[#0b1020]`)
+   because that is what forced the old `!important` light-mode overrides.
+
+   Two independent axes:
+     [data-theme]      which palette is active (terminal, midnight, …)
+     [data-appearance] whether that palette is dark or light — drives the
+                       `dark:` variant used by the shadcn primitives.
+   ========================================================================== */
+
+@custom-variant dark (&:is([data-appearance="dark"] *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* Surfaces and text */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Elevation layers for dense dashboard panels */
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+
+  /* Brand and intent */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Market direction. Never the only signal — always pair with a sign or arrow,
+     because bullish/bearish meaning must not depend on colour alone. */
+  --color-bull: var(--bull);
+  --color-bull-muted: var(--bull-muted);
+  --color-bear: var(--bear);
+  --color-bear-muted: var(--bear-muted);
+  --color-flat: var(--flat);
+
+  /* Status */
+  --color-warn: var(--warn);
+  --color-warn-muted: var(--warn-muted);
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+
+  /* Chart series — eight hues that stay distinguishable in both appearances */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-grid: var(--grid);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* --------------------------------------------------------------------------
+   Shared scale — identical across every theme so only colour varies.
+   Density is dashboard-grade: an 8px base step rather than the 16px default.
+   -------------------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --header-height: 3.5rem;
+  --page-max: 1680px;
+}
+
+/* ==========================================================================
+   Dark palettes
+   ========================================================================== */
+
+/* Terminal — the FinLens signature: near-black with an emerald instrument. */
+[data-theme="terminal"] {
+  --background: oklch(0.135 0.014 264);
+  --foreground: oklch(0.95 0.008 264);
+  --surface: oklch(0.175 0.015 264);
+  --surface-raised: oklch(0.205 0.017 264);
+  --surface-sunken: oklch(0.115 0.013 264);
+  --card: oklch(0.175 0.015 264);
+  --card-foreground: oklch(0.95 0.008 264);
+  --popover: oklch(0.195 0.017 264);
+  --popover-foreground: oklch(0.95 0.008 264);
+  --secondary: oklch(0.235 0.017 264);
+  --secondary-foreground: oklch(0.9 0.01 264);
+  --muted: oklch(0.225 0.015 264);
+  --muted-foreground: oklch(0.72 0.018 264);
+  --accent: oklch(0.26 0.022 264);
+  --accent-foreground: oklch(0.97 0.008 264);
+  --primary: oklch(0.79 0.14 163);
+  --primary-foreground: oklch(0.16 0.03 163);
+  --destructive: oklch(0.7 0.17 20);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --border-strong: oklch(1 0 0 / 18%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.79 0.14 163);
+  --bull: oklch(0.8 0.16 162);
+  --bull-muted: oklch(0.8 0.16 162 / 14%);
+  --bear: oklch(0.72 0.18 19);
+  --bear-muted: oklch(0.72 0.18 19 / 14%);
+  --flat: oklch(0.72 0.018 264);
+  --warn: oklch(0.83 0.14 82);
+  --warn-muted: oklch(0.83 0.14 82 / 14%);
+  --info: oklch(0.76 0.13 245);
+  --info-muted: oklch(0.76 0.13 245 / 14%);
+  --chart-1: oklch(0.79 0.14 163);
+  --chart-2: oklch(0.75 0.14 248);
+  --chart-3: oklch(0.79 0.15 62);
+  --chart-4: oklch(0.75 0.16 312);
+  --chart-5: oklch(0.84 0.14 96);
+  --chart-6: oklch(0.74 0.13 196);
+  --chart-7: oklch(0.72 0.17 15);
+  --chart-8: oklch(0.7 0.12 285);
+  --grid: oklch(1 0 0 / 7%);
+  --sidebar: oklch(0.15 0.015 264);
+  --sidebar-foreground: oklch(0.91 0.01 264);
+  --sidebar-primary: oklch(0.79 0.14 163);
+  --sidebar-primary-foreground: oklch(0.16 0.03 163);
+  --sidebar-accent: oklch(0.235 0.02 264);
+  --sidebar-accent-foreground: oklch(0.98 0.008 264);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.79 0.14 163);
+}
+
+/* Midnight — deep navy with an azure instrument, calmer for long sessions. */
+[data-theme="midnight"] {
+  --background: oklch(0.145 0.028 265);
+  --foreground: oklch(0.95 0.012 265);
+  --surface: oklch(0.19 0.032 265);
+  --surface-raised: oklch(0.22 0.034 265);
+  --surface-sunken: oklch(0.125 0.026 265);
+  --card: oklch(0.19 0.032 265);
+  --card-foreground: oklch(0.95 0.012 265);
+  --popover: oklch(0.21 0.034 265);
+  --popover-foreground: oklch(0.95 0.012 265);
+  --secondary: oklch(0.25 0.034 265);
+  --secondary-foreground: oklch(0.91 0.014 265);
+  --muted: oklch(0.24 0.03 265);
+  --muted-foreground: oklch(0.74 0.026 265);
+  --accent: oklch(0.28 0.04 265);
+  --accent-foreground: oklch(0.97 0.012 265);
+  --primary: oklch(0.72 0.15 252);
+  --primary-foreground: oklch(0.15 0.04 252);
+  --destructive: oklch(0.7 0.17 20);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --border-strong: oklch(1 0 0 / 19%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.15 252);
+  --bull: oklch(0.81 0.15 168);
+  --bull-muted: oklch(0.81 0.15 168 / 14%);
+  --bear: oklch(0.73 0.18 12);
+  --bear-muted: oklch(0.73 0.18 12 / 14%);
+  --flat: oklch(0.74 0.026 265);
+  --warn: oklch(0.84 0.14 78);
+  --warn-muted: oklch(0.84 0.14 78 / 14%);
+  --info: oklch(0.78 0.12 232);
+  --info-muted: oklch(0.78 0.12 232 / 14%);
+  --chart-1: oklch(0.72 0.15 252);
+  --chart-2: oklch(0.81 0.15 168);
+  --chart-3: oklch(0.8 0.15 58);
+  --chart-4: oklch(0.75 0.17 322);
+  --chart-5: oklch(0.83 0.13 100);
+  --chart-6: oklch(0.76 0.12 205);
+  --chart-7: oklch(0.73 0.18 12);
+  --chart-8: oklch(0.72 0.13 288);
+  --grid: oklch(1 0 0 / 8%);
+  --sidebar: oklch(0.16 0.03 265);
+  --sidebar-foreground: oklch(0.92 0.014 265);
+  --sidebar-primary: oklch(0.72 0.15 252);
+  --sidebar-primary-foreground: oklch(0.15 0.04 252);
+  --sidebar-accent: oklch(0.25 0.036 265);
+  --sidebar-accent-foreground: oklch(0.98 0.012 265);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.15 252);
+}
+
+/* Graphite — neutral greys with an amber instrument; lowest colour fatigue. */
+[data-theme="graphite"] {
+  --background: oklch(0.155 0.003 250);
+  --foreground: oklch(0.94 0.003 250);
+  --surface: oklch(0.2 0.004 250);
+  --surface-raised: oklch(0.235 0.004 250);
+  --surface-sunken: oklch(0.135 0.003 250);
+  --card: oklch(0.2 0.004 250);
+  --card-foreground: oklch(0.94 0.003 250);
+  --popover: oklch(0.22 0.004 250);
+  --popover-foreground: oklch(0.94 0.003 250);
+  --secondary: oklch(0.26 0.004 250);
+  --secondary-foreground: oklch(0.9 0.003 250);
+  --muted: oklch(0.25 0.004 250);
+  --muted-foreground: oklch(0.73 0.005 250);
+  --accent: oklch(0.29 0.005 250);
+  --accent-foreground: oklch(0.97 0.003 250);
+  --primary: oklch(0.8 0.13 76);
+  --primary-foreground: oklch(0.18 0.04 76);
+  --destructive: oklch(0.69 0.18 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --border-strong: oklch(1 0 0 / 20%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.8 0.13 76);
+  --bull: oklch(0.79 0.15 158);
+  --bull-muted: oklch(0.79 0.15 158 / 14%);
+  --bear: oklch(0.71 0.18 22);
+  --bear-muted: oklch(0.71 0.18 22 / 14%);
+  --flat: oklch(0.73 0.005 250);
+  --warn: oklch(0.83 0.14 82);
+  --warn-muted: oklch(0.83 0.14 82 / 14%);
+  --info: oklch(0.75 0.12 240);
+  --info-muted: oklch(0.75 0.12 240 / 14%);
+  --chart-1: oklch(0.8 0.13 76);
+  --chart-2: oklch(0.75 0.13 240);
+  --chart-3: oklch(0.79 0.15 158);
+  --chart-4: oklch(0.74 0.16 318);
+  --chart-5: oklch(0.84 0.13 104);
+  --chart-6: oklch(0.74 0.12 200);
+  --chart-7: oklch(0.71 0.18 22);
+  --chart-8: oklch(0.71 0.12 288);
+  --grid: oklch(1 0 0 / 8%);
+  --sidebar: oklch(0.175 0.003 250);
+  --sidebar-foreground: oklch(0.91 0.003 250);
+  --sidebar-primary: oklch(0.8 0.13 76);
+  --sidebar-primary-foreground: oklch(0.18 0.04 76);
+  --sidebar-accent: oklch(0.26 0.005 250);
+  --sidebar-accent-foreground: oklch(0.98 0.003 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.8 0.13 76);
+}
+
+/* ==========================================================================
+   Light palettes — every foreground pair here clears WCAG AA (4.5:1) on its
+   own surface, which the previous override-based light mode did not.
+   ========================================================================== */
+
+/* Light — the emerald identity carried into a bright workspace. */
+[data-theme="light"] {
+  --background: oklch(0.98 0.005 250);
+  --foreground: oklch(0.22 0.02 262);
+  --surface: oklch(1 0 0);
+  --surface-raised: oklch(1 0 0);
+  --surface-sunken: oklch(0.955 0.007 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 262);
+  --secondary: oklch(0.945 0.008 250);
+  --secondary-foreground: oklch(0.26 0.02 262);
+  --muted: oklch(0.955 0.007 250);
+  --muted-foreground: oklch(0.45 0.02 262);
+  --accent: oklch(0.93 0.03 164);
+  --accent-foreground: oklch(0.24 0.06 164);
+  --primary: oklch(0.5 0.13 164);
+  --primary-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.52 0.2 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.89 0.008 250);
+  --border-strong: oklch(0.8 0.012 250);
+  --input: oklch(0.87 0.01 250);
+  --ring: oklch(0.5 0.13 164);
+  --bull: oklch(0.5 0.14 158);
+  --bull-muted: oklch(0.5 0.14 158 / 12%);
+  --bear: oklch(0.52 0.2 25);
+  --bear-muted: oklch(0.52 0.2 25 / 12%);
+  --flat: oklch(0.45 0.02 262);
+  --warn: oklch(0.55 0.13 65);
+  --warn-muted: oklch(0.55 0.13 65 / 12%);
+  --info: oklch(0.5 0.15 250);
+  --info-muted: oklch(0.5 0.15 250 / 12%);
+  --chart-1: oklch(0.5 0.13 164);
+  --chart-2: oklch(0.5 0.15 250);
+  --chart-3: oklch(0.56 0.15 50);
+  --chart-4: oklch(0.5 0.18 320);
+  --chart-5: oklch(0.6 0.14 110);
+  --chart-6: oklch(0.5 0.11 205);
+  --chart-7: oklch(0.52 0.2 25);
+  --chart-8: oklch(0.48 0.14 288);
+  --grid: oklch(0.2 0 0 / 8%);
+  --sidebar: oklch(0.965 0.008 250);
+  --sidebar-foreground: oklch(0.26 0.02 262);
+  --sidebar-primary: oklch(0.5 0.13 164);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.92 0.03 164);
+  --sidebar-accent-foreground: oklch(0.24 0.06 164);
+  --sidebar-border: oklch(0.88 0.01 250);
+  --sidebar-ring: oklch(0.5 0.13 164);
+}
+
+/* Paper — warm, low-glare light theme with an indigo instrument. */
+[data-theme="paper"] {
+  --background: oklch(0.975 0.012 88);
+  --foreground: oklch(0.24 0.02 70);
+  --surface: oklch(0.995 0.006 88);
+  --surface-raised: oklch(1 0 0);
+  --surface-sunken: oklch(0.95 0.016 88);
+  --card: oklch(0.995 0.006 88);
+  --card-foreground: oklch(0.24 0.02 70);
+  --popover: oklch(0.995 0.006 88);
+  --popover-foreground: oklch(0.24 0.02 70);
+  --secondary: oklch(0.945 0.016 88);
+  --secondary-foreground: oklch(0.28 0.02 70);
+  --muted: oklch(0.95 0.014 88);
+  --muted-foreground: oklch(0.46 0.02 70);
+  --accent: oklch(0.92 0.035 265);
+  --accent-foreground: oklch(0.28 0.08 265);
+  --primary: oklch(0.48 0.16 266);
+  --primary-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.51 0.2 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.88 0.018 88);
+  --border-strong: oklch(0.79 0.022 88);
+  --input: oklch(0.86 0.02 88);
+  --ring: oklch(0.48 0.16 266);
+  --bull: oklch(0.48 0.13 160);
+  --bull-muted: oklch(0.48 0.13 160 / 12%);
+  --bear: oklch(0.51 0.2 27);
+  --bear-muted: oklch(0.51 0.2 27 / 12%);
+  --flat: oklch(0.46 0.02 70);
+  --warn: oklch(0.54 0.13 60);
+  --warn-muted: oklch(0.54 0.13 60 / 12%);
+  --info: oklch(0.48 0.16 266);
+  --info-muted: oklch(0.48 0.16 266 / 12%);
+  --chart-1: oklch(0.48 0.16 266);
+  --chart-2: oklch(0.48 0.13 160);
+  --chart-3: oklch(0.55 0.15 45);
+  --chart-4: oklch(0.48 0.18 325);
+  --chart-5: oklch(0.58 0.14 115);
+  --chart-6: oklch(0.48 0.11 210);
+  --chart-7: oklch(0.51 0.2 27);
+  --chart-8: oklch(0.46 0.13 292);
+  --grid: oklch(0.24 0 0 / 9%);
+  --sidebar: oklch(0.96 0.016 88);
+  --sidebar-foreground: oklch(0.28 0.02 70);
+  --sidebar-primary: oklch(0.48 0.16 266);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.91 0.035 265);
+  --sidebar-accent-foreground: oklch(0.28 0.08 265);
+  --sidebar-border: oklch(0.87 0.02 88);
+  --sidebar-ring: oklch(0.48 0.16 266);
+}
+
+/* Fallback for the first paint, before ThemeProvider stamps [data-theme]. */
+:root:not([data-theme]) {
+  --background: oklch(0.135 0.014 264);
+  --foreground: oklch(0.95 0.008 264);
+  --card: oklch(0.175 0.015 264);
+  --card-foreground: oklch(0.95 0.008 264);
+  --surface: oklch(0.175 0.015 264);
+  --surface-raised: oklch(0.205 0.017 264);
+  --surface-sunken: oklch(0.115 0.013 264);
+  --muted: oklch(0.225 0.015 264);
+  --muted-foreground: oklch(0.72 0.018 264);
+  --border: oklch(1 0 0 / 10%);
+  --primary: oklch(0.79 0.14 163);
+}
+
+/* ==========================================================================
+   Base layer
+   ========================================================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    /* Ambient wash, tinted per appearance rather than per theme so a palette
+       swap does not require a new gradient. */
+    background-attachment: fixed;
+  }
+
+  [data-appearance="dark"] body {
+    background-image:
+      radial-gradient(circle at 82% -18%, color-mix(in oklch, var(--primary) 16%, transparent), transparent 34rem),
+      radial-gradient(circle at 6% 0%, color-mix(in oklch, var(--info) 12%, transparent), transparent 30rem);
+  }
+
+  [data-appearance="light"] body {
+    background-image:
+      radial-gradient(circle at 85% -12%, color-mix(in oklch, var(--primary) 9%, transparent), transparent 32rem),
+      radial-gradient(circle at 4% 0%, color-mix(in oklch, var(--info) 7%, transparent), transparent 28rem);
+  }
+
+  /* Financial figures must align digit-for-digit down a column. */
+  .tabular,
+  table td,
+  table th {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  /* Keyboard focus must stay visible everywhere — never remove the ring. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 30%, transparent);
+  }
+
+  /* Scrollbars that belong to the active theme rather than the OS. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-inline: var(--space-5);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 1280px;
+      padding-inline: var(--space-6);
+    }
+  }
+
+  /* Standard dashboard panel. */
+  .panel {
+    @apply rounded-xl border border-border bg-card;
+  }
+
+  .panel-sunken {
+    @apply rounded-lg border border-border bg-surface-sunken;
+  }
+
+  /* Small uppercase section label used above every panel title. */
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground;
+  }
+}
+
+/* ==========================================================================
+   Motion — every animation is opt-in via prefers-reduced-motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .finlens-enter {
+    animation: finlens-enter 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .finlens-stagger > * {
+    animation: finlens-enter 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .finlens-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .finlens-stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .finlens-stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .finlens-stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .finlens-stagger > *:nth-child(5) { animation-delay: 160ms; }
+  .finlens-stagger > *:nth-child(6) { animation-delay: 200ms; }
+  .finlens-stagger > *:nth-child(n + 7) { animation-delay: 240ms; }
+
+  /* Brief tint when a live value changes, so updates are noticed without
+     the layout moving. */
+  .flash-up {
+    animation: finlens-flash-up 700ms ease-out;
+  }
+
+  .flash-down {
+    animation: finlens-flash-down 700ms ease-out;
+  }
+}
+
+.finlens-enter,
+.finlens-enter > section,
+.finlens-enter > section > * {
+  min-width: 0;
+}
+
+@keyframes finlens-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes finlens-flash-up {
+  0% { background-color: var(--bull-muted); }
+  100% { background-color: transparent; }
+}
+
+@keyframes finlens-flash-down {
+  0% { background-color: var(--bear-muted); }
+  100% { background-color: transparent; }
+}
+
+/* Theme changes should not animate every property on the page. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease !important;
+    transition-delay: 0ms !important;
+  }
+}
